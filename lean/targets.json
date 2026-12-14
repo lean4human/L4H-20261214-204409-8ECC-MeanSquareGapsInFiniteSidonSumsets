@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "87534c517cd8992c09061231f1b3d37688292c6a39fd6ff6847471a07cccc1a8",
-      "source": {
-        "revision": "d70aa964fc92bd8da8fd4318193c8f68d595fad8",
-        "path": "README.md",
-        "sha256": "cfe7112e9c83622cc9ca19b20e856996d032d136657072135eafcfce61430929",
-        "authors": [
-          "Paul Erdős",
-          "András Sárközy",
-          "Vera T. Sós"
-        ],
-        "locator": "Section 12, Problem 2, printed page 345, PDF page 17. The abstract and Section 1 on printed page 329 specify positive integers and the sumset convention.",
-        "prior_credit": "Erdős, Sárközy and Sós posed the question in 1994. Thomas F. Bloom indexes the finite question as Erdős Problem 153. Rajveer Kapoor posted a manuscript treating restricted families and describing the unresolved general case."
-      },
       "reading": {
         "en": {
           "statement": "For a nonempty finite Sidon set $A$ of positive integers, list the distinct elements of its sumset in increasing order as $A+A=\\{s_1<\\cdots<s_t\\}$. Is it true that\n$$\\frac{1}{t}\\sum_{i=1}^{t-1}(s_{i+1}-s_i)^2\\longrightarrow+\\infty$$\nuniformly over such sets as $|A|\\to\\infty$? In other words, for every $M\\in\\mathbb R$, does there exist a positive integer $N$ such that the displayed average is at least $M$ for every such $A$ with $|A|\\ge N$?",
@@ -37,7 +23,45 @@
           "title": "有限 Sidon 集和集的相邻间距平方均值趋于无穷吗？（Erdős 第 153 题）",
           "value": "形式化把集合大小的阈值明确为所有有限 Sidon 集共用的阈值，并固定归一化分母和相邻间距的取值范围。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "在 t=1 时没有间距，求和为零且分母为 1。正阈值排除空 A，因而 t≥1。M≤0 时因平方和非负可直接取 N=1。",
+        "correspondence": {
+          "conclusion": "将递增列表中每个非首项与前一项作差，先把两项转为实数再求差与平方，然后求和并除以实数 t。该值对所有满足阈值的集合至少为 M。",
+          "correspondence": "数学记号 s₁ 至 sₜ 对应 Lean 的 Fin t 下标 0 至 t−1。公式中的第 i 个间距对应 Lean 的 i 与 i−1，同用全和集大小 t 作分母。精确大小上的下确界在 n ≥ 1 时有定义，并与统一尾部下界等价。",
+          "definitions": "冻结稿的 Sidon 条件是无序配对（允许重复）求和的单射性。Lean 用有序代表 a ≤ b、c ≤ d 表达单射，用 A × A 经加法取像、去重并严格递增编号得到和集。",
+          "hypotheses": "M 遍历实数。正整数阈值 N 先于 A 选择。A 是基数至少为 N 的有限正整数 Sidon 集，原题对直径、密度和构造方式都没有附加假设。",
+          "reviewer": "site-review-nt4FnA7By3YHkDqrHKdQ11Ar6oCMYy4k5CAxF98ji9o",
+          "scope": "冻结目标覆盖原刊明示的全部有限主问。紧随后句只说可以推广到无穷 Sidon 集，未指定按集合、和集或元素上界截断，亦未给出确切归一化。近极值和二进尺度非集中族的结果保留为背景。",
+          "source_statement": "ESS94 印刷第 345 页第 12 节 Problem 2 询问有限 Sidon 集在基数趋于无穷时，按和集大小归一化的相邻间距平方和是否趋于正无穷。印刷第 329 页摘要和第 1 节给出正整数与和集约定。"
+        },
+        "dependencies": "冻结目标直接导入 Mathlib，使用 Finset 的积、像、筛选、求和和 orderIsoOfFin。固定 Formal Conjectures 文件只供陈述对照，原刊和后续文献支持来源评审，正式 elaboration 由题仓 CI 验收。",
+        "domains": "A 和和集元素取自然数，由零元素排除条件贴合原刊的正整数域。N 是至少为 1 的自然数，列表索引取 Fin t，平方和、分母和比较都在实数中。",
+        "evidence": {
+          "audit_sha256": "eee256e233efb5e70fea0fd4915b292cd4f8f1e3d25518151ab209af51103e0f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "133fb6373d91036872bed56ff190614ece74c27a1886206b7d7c3a6c76edf698"
+        },
+        "nonvacuity": "任意 n≥1 都有可行集合，例如 {2^0,…,2^(n−1)}，重复配对只产生单个二进位，不同加数产生两个二进位。每个阈值都有实际集合满足前提。",
+        "preparer": "site-publication-d70aa964fc92bd8da8fd4318193c8f68d595fad8",
+        "reviewer": "site-review-nt4FnA7By3YHkDqrHKdQ11Ar6oCMYy4k5CAxF98ji9o",
+        "source_sha256": "cfe7112e9c83622cc9ca19b20e856996d032d136657072135eafcfce61430929",
+        "target_digest": "87534c517cd8992c09061231f1b3d37688292c6a39fd6ff6847471a07cccc1a8"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy",
+          "Vera T. Sós"
+        ],
+        "locator": "Section 12, Problem 2, printed page 345, PDF page 17. The abstract and Section 1 on printed page 329 specify positive integers and the sumset convention.",
+        "path": "README.md",
+        "prior_credit": "Erdős, Sárközy and Sós posed the question in 1994. Thomas F. Bloom indexes the finite question as Erdős Problem 153. Rajveer Kapoor posted a manuscript treating restricted families and describing the unresolved general case.",
+        "revision": "d70aa964fc92bd8da8fd4318193c8f68d595fad8",
+        "sha256": "cfe7112e9c83622cc9ca19b20e856996d032d136657072135eafcfce61430929"
+      },
+      "state": "ready",
+      "target_digest": "87534c517cd8992c09061231f1b3d37688292c6a39fd6ff6847471a07cccc1a8"
     }
   }
 }
