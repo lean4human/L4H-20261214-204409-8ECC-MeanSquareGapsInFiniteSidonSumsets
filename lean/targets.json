@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-204409-8ECC-MeanSquareGapsInFiniteSidonSumsets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "87534c517cd8992c09061231f1b3d37688292c6a39fd6ff6847471a07cccc1a8",
+      "source": {
+        "revision": "e96541da9a10c650172e62a6d72d01dbf3193028",
+        "path": "README.md",
+        "sha256": "ebf0b919df139bf359d6cd65183b2649c2168662991239fe0e159cb0f6886b4f",
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy",
+          "Vera T. Sós"
+        ],
+        "locator": "Section 12, Problem 2, printed page 345, PDF page 17. The abstract and Section 1 on printed page 329 specify positive integers and the sumset convention.",
+        "prior_credit": "Erdős, Sárközy and Sós posed the question in 1994. Thomas F. Bloom indexes the finite question as Erdős Problem 153. Rajveer Kapoor posted a manuscript treating restricted families and describing the unresolved general case."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a nonempty finite Sidon set $A$ of positive integers, list the distinct elements of its sumset in increasing order as $A+A=\\{s_1<\\cdots<s_t\\}$. Is it true that\n$$\\frac{1}{t}\\sum_{i=1}^{t-1}(s_{i+1}-s_i)^2\\longrightarrow+\\infty$$\nuniformly over such sets as $|A|\\to\\infty$? In other words, for every $M\\in\\mathbb R$, does there exist a positive integer $N$ such that the displayed average is at least $M$ for every such $A$ with $|A|\\ge N$?",
+          "title": "Do mean-square gaps in finite Sidon sumsets diverge? (Erdős Problem 153)",
+          "value": "The formal statement makes the size threshold common to every finite Sidon set and fixes the normalization and the range of adjacent gaps."
+        },
+        "zh": {
+          "statement": "设 $A$ 是由正整数组成的非空有限 Sidon 集，将和集的不同元素严格递增地排列为 $A+A=\\{s_1<\\cdots<s_t\\}$。当 $|A|\\to\\infty$ 时，是否在所有这样的集合上一致有\n$$\\frac{1}{t}\\sum_{i=1}^{t-1}(s_{i+1}-s_i)^2\\longrightarrow+\\infty$$\n也就是说，对每个 $M\\in\\mathbb R$，是否存在正整数 $N$，使每个满足 $|A|\\ge N$ 的此类集合 $A$ 的上述均值都至少为 $M$？",
+          "title": "有限 Sidon 集和集的相邻间距平方均值趋于无穷吗？（Erdős 第 153 题）",
+          "value": "形式化把集合大小的阈值明确为所有有限 Sidon 集共用的阈值，并固定归一化分母和相邻间距的取值范围。"
+        }
+      }
+    }
+  }
 }
