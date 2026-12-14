@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "任一有效阈值可增大到至少 1，故起始阈值的约定保持原极限。负实数下界自动成立，正实数下界仍须由命题保证。",
+      "clause": "threshold",
+      "conclusion": "对尾部每个可行 A，Lean 第 12–16 行要求同一个 M ≤ Q(A)。使用弱下界与通常严格阈值等价，因为可把 M 提高 1。",
+      "definitions": "规模变量是 A.card，阈值 N 比较的是集合基数。归一化中的 sums.card 来自和集大小，两个基数各有独立用途。",
+      "dependencies": "Erdos153.f 对每个精确大小取下确界，族非空且统计量有零下界。因此该下确界大于等于 M 等价于同规模全体集合都有下界 M。",
+      "hypotheses": "阈值是至少为一的自然数。每个 A 在应用下界之前必须满足 N ≤ A.card、元素正性及有序配对的 Sidon 条件。",
+      "nonvacuity": "每个指定正基数都有 Sidon 集，故不存在通过挑选一个无法达到的阈值而使全称条件自动成立的情况。",
+      "quantifiers": "原文的 |A| 趋于无穷表示对每个实数 M，存在统一阈值 N，之后才量化满足条件的全部有限集合 A。Lean 第 4–5 行保持这个次序。",
+      "scope_and_credit": "ESS94 第 345 页的有限主问由 Erdős、Sárközy 和 Sós 提出。Bloom 的编号和 Formal Conjectures 的极限写法分别提供索引与形式化对照。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集不会进入该平均值命题。单点正整数集合本身满足 Sidon 条件且平均值为零，只有 N≤1 的尾部才纳入它。",
+      "clause": "domain",
+      "conclusion": "有限非空正整数的取值范围与两语题面相符，统计量作用于该范围的所有满足 Sidon 条件与统一阈值的集合。",
+      "definitions": "Finset ℕ 直接表示无重复的有限整数集合，`∀ a ∈ A, 0 < a` 将元素域限制为 ESS94 第 329 页所定义的正整数。",
+      "dependencies": "原刊第 329 页明确说正整数。固定外部 Lean 使用包含零的自然数，整体加一使每个和加二，基数、相邻差与平方均值都保持。",
+      "hypotheses": "N≥1 和 A.card≥N 蕴含 A 非空。Lean 的正性条件只限制元素下界，允许集合整体平移后的任意大正整数。",
+      "nonvacuity": "对于任意 n≥1，取 n 个不同的非负次幂 2^k。它们都是正整数，并提供跨所有规模的实际输入。",
+      "quantifiers": "对所有有限自然数集合量化，并逐元素要求大于零，因而经过阈值限制后恰覆盖每个足够大的有限正整数 Sidon 集。",
+      "scope_and_credit": "正性来自 ESS94 的定义约定。候选采用正整数表示，固定 Formal Conjectures 的自然数版本通过平移覆盖相同的有限问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对角和与一个异元配对相同即违反条件。例如 {1,2,3} 中 2+2=1+3，两组合法代表产生碰撞并被排除。",
+      "clause": "sidon",
+      "conclusion": "相同求和值必须来自相同的有序代表，因此每个无序配对恰贡献一个不同的和，符合原刊与双语假设。",
+      "definitions": "a≤b 为每个允许重复元素的无序配对选定唯一代表。第 7–8 行是这一表示下加法映射的单射性条件。",
+      "dependencies": "只用自然数上的成员关系、加法、序和相等。在数学上交换律把顺序相反的配对归到同一个代表。",
+      "hypotheses": "四个加数都属于 A。比较使用弱不等式，允许 a=b 或 c=d，所以 Sidon 约束也检验对角和与非对角和之间的冲突。",
+      "nonvacuity": "例如 {1,2} 的三个无序配对分别产生 2、3、4，均不相同，验证含对角配对时约束仍有实际解。",
+      "quantifiers": "对 A 内所有 a、b、c、d 检查有序代表 a≤b、c≤d。两组配对和相等时，要求它们的第一、第二坐标分别相同。",
+      "scope_and_credit": "原刊第 329 页摘要以 a≤a′ 定义 Sidon，直接决定题面与 Lean 的配对条件。第 345 页所列和集基数也与此约定相符。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点 A={a} 的和集为 {2a}。在 A={1,2} 时，两种顺序的异元对只产生一个元素 3，两个对角元素 2 和 4 都保留。",
+      "clause": "sumset",
+      "conclusion": "sums.card 等于原文 t。非对角无序配对有 C(|A|,2) 个，对角配对有 |A| 个，因此得到原文与两语假设同一个基数。",
+      "definitions": "`(A.product A).image (fun p => p.1 + p.2)` 精确构造 A+A。`sums.orderIsoOfFin rfl` 按自然数的序将 Fin sums.card 与和集一一对应。",
+      "dependencies": "构造使用 Mathlib 的 Finset.product、Finset.image 和 orderIsoOfFin。原刊第 329 页第 1 节规定 A+A 由两个属于 A 的元素求和得到。",
+      "hypotheses": "A 是有限且非空的正 Sidon 集。Sidon 条件给出无序配对数公式，构造 A+A 本身只需要有限性。",
+      "nonvacuity": "只要 A.card≥1，选择 a∈A 就得到 2a∈A+A，因而和集编号有元素且实际分母严格为正。",
+      "quantifiers": "所有属于 A 的有序输入对都参与形成和集。用 Finset.image 将重复输出合并，之后每一个不同的和值都获得一个下标。",
+      "scope_and_credit": "原刊 Problem 2 给出的 t=|A+A| 等于无序异元对加对角对总数。程序直接用和集基数表达这个统计口径。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t=1 时 Fin 1 只有下标 0，过滤后为空，求和为零。t≥2 时第一个间距取下标 1 与 0，末项取 t−1 与 t−2。",
+      "clause": "gaps",
+      "conclusion": "第一个元素没有前驱而跳过。最后一个元素与它的前一项仍计入，所以恰好累计原文从 i=1 到 t−1 的所有内部间距。",
+      "definitions": "orderIsoOfFin 按递增顺序编号，`i.val - 1` 是当前项的前一下标。Lean 的第 i 项对应数学的一基下标 sᵢ₊₁。",
+      "dependencies": "使用 Mathlib 的严格保序双射以及 Finset.univ.filter。Nat.sub_le 和 i.isLt 保证 Lean 中前驱访问的索引合法。",
+      "hypotheses": "A 有限保证列表和索引有限。筛选条件 i.val>0 使自然数减一确为前驱，`i.isLt` 与 Nat.sub_le 保证前驱在 Fin t 内。",
+      "nonvacuity": "取 A={1,2} 则递增和集为 2,3,4，Lean 保留 i=1,2，按原式实际计入 3−2 与 4−3 两项。",
+      "quantifiers": "遍历 Fin t 中满足 0<i.val 的所有下标，即 i=1,…,t−1。每个入选下标贡献当前和值与其紧邻前项之间的一个间距。",
+      "scope_and_credit": "原刊第 345 页公式上下限 1 与 t−1 固定内部间距数。两语冻结稿明确严格排序和单点情形，Lean 按零基下标实现同一序列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点时平均值为 0/1=0。若 A={1,3}，和集为 2,4,6，恰有两个大小为 2 的间距，原式与目标都得到 8/3。",
+      "clause": "average",
+      "conclusion": "`M ≤ (∑ ((current : ℝ) - (previous : ℝ)) ^ 2) / (sums.card : ℝ)` 与冻结稿中的平方和除以 t 后至少为 M 相符。",
+      "definitions": "把相邻两项转换为实数后相减并平方，再对间距求和，以实数 `sums.card` 作分母。原刊公式中的 t 是总和值个数。",
+      "dependencies": "实数强制转换置于减法之前。Mathlib 的实数幂与实数除法对应原式，不发生自然数截断。排序也保证当前项大于前项。",
+      "hypotheses": "N≥1 且 A.card≥N 使和集至少含一个对角和。故分母 t 严格为正，连续差可按通常实数平方与除法解释。",
+      "nonvacuity": "实数平方与实数除法为每个可行 A 给出具体值。上例的 8/3 同时检验两项平方的求和，以及分母取 3 个和值。",
+      "quantifiers": "在给定统一阈值并对任意合格 A 时，当前 Q(A) 必须至少为指定实数 M。求和对当前和集的所有正下标运行一次。",
+      "scope_and_credit": "Erdős、Sárközy 和 Sós 提问的统计量由第 345 页公式确定。Kapoor 沿用这一统计量，给出受限族的发散和一般情形的障碍。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "133fb6373d91036872bed56ff190614ece74c27a1886206b7d7c3a6c76edf698",
+  "repository": "lean4human/L4H-20261214-204409-8ECC-MeanSquareGapsInFiniteSidonSumsets",
+  "reviewer_operation": "site-review-nt4FnA7By3YHkDqrHKdQ11Ar6oCMYy4k5CAxF98ji9o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ESS94 第 329 页规定正整数、含对角配对的 Sidon 条件与 A+A，第 345 页 Problem 2 给出 t 和相邻间距平方和除以 t，问有限集合在基数趋于无穷时是否发散。冻结命题 P 表达该问的肯定方向。其否定等价于存在实数 M，使每个正阈值之后仍有合格的有限正 Sidon 集满足 Q(A)<M，完整表达否定方向。原题紧接一句提出可推广到无穷集，未选定截断、归一化或独立的可验公式。ESS94 在所引处把有限问题列为未解决问题。固定 Formal Conjectures 声明以 sorry 占位，Kapoor 固定稿的 Status 明确其部分结果未回答一般情形。",
+  "source_digest": "cfe7112e9c83622cc9ca19b20e856996d032d136657072135eafcfce61430929",
+  "target_id": "proposition"
+}
